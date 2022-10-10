@@ -40,3 +40,68 @@ A citation used in the `{% cite key %}` command was not found. Please check that
 
 # GTN:008
 
+The referenced snippet file you've used with `{% snippet path/to/file.md %}` does not seem to exist, please double check this.
+
+# GTN:009
+
+The `{% tool [Some Name](toolshed.g2.bx.psu.edu/repos/iuc/circos/circos/0.69.8+galaxy9) %}` syntax only expects a tool ID, e.g.
+
+- toolshed.g2.bx.psu.edu/repos/iuc/circos/circos/0.69.8+galaxy9
+- upload1
+
+Not the full URL to the server. This is because these links need to be generic for every server, and we accomplish that by only including the ID portion. Please remove any `https://...` portion from the tool ID to resolve this issue.
+
+It can be that you are referencing a short tool ID, i.e. one of the ones built-in to Galaxy. If an error is generated here, this can be because we forgot to allow-list that tool ID. We may need to update the linting.
+
+Otherwise it can be that that tool is *only* installed on that specific server, which is not ideal as GTN tutorials are designed to work across every server.
+
+# GTN:010
+
+We have developed a new syntax for box titles that is more accessible to users using screenreaders. Please use this new syntax.
+
+```diff
+-> ### {% icon tip %} Tip: Use Galaxy!
++> <tip-title>Use Galaxy!</tip-title>
+```
+
+The new syntax should be easier to remember and use.
+
+# GTN:011
+
+Please avoid `target="_blank"`, as [it is inaccessible](https://www.a11yproject.com/checklist/#identify-links-that-open-in-a-new-tab-or-window).
+
+We are aware some users prefer every link to open in a new tab by default, but in the interests of accessibility, please teach those users to <kdb>ctrl-click</kbd> or use the right click menu.
+
+# GTN:012
+
+This Bibliography file is missing one or more mandatory fields, please add them if possible.
+
+# GTN:013
+
+This is a bad symlink, probably referencing a non-existent file. This can break the training materials build and cause unexpected issues.
+
+# GTN:014
+
+Spaces in filenames cause issues, please remove them or replace them with `-` or `_`.
+
+# GTN:015
+
+This workflow file is missing the `tags` field, we require that every workflow have tags indicating which topic it is related to.
+
+# GTN:016
+
+This workflow file is missing the `annotation` field, we require that every workflow have an 'annotation' field matching the tutorial title.
+
+# GTN:017
+
+A step in this tutorial uses a tool from the test toolshed, which we do not allow. Test ToolShed tools generally indicate tools that are not ready to be installed on production Galaxies, meaning that this tutorial cannot be generally useful across multiple servers, an explicit aim of ours.
+
+Please either replace with production quality ToolShed tools (if you can use an alternative), or work with the tool developers to get the tool into the production ToolShed.
+
+# GTN:018
+
+The file referenced by `{% link ... %}` could not be found. This can happen especially if you've got URL parameters or fragments in your link, e.g. `{% link tutorial.md#introduction %}` or similar.
+
+# GTN:019
+
+This JSON file cannot be parsed, please check it.
